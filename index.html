@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Auxiliador de Inscrição - IVS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <img src="imagens/brasao.png" class="logo">
+  <div>
+    <h1>Instituto Federal de Educação, Ciência e Tecnologia do Pará - IFPA</h1>
+    <h2>Campus Parauapebas</h2>
+  </div>
+  <img src="imagens/ifpa.png" class="logo">
+</header>
+
+<div class="subtitulo">
+  <strong>Setor de Assuntos Estudantis (SAE)</strong><br>
+  <strong>Auxiliador de Inscrição - IVS</strong>
+</div>
+
+<div class="aviso">
+(Ressalta-se que esta ferramenta possui caráter meramente auxiliar, não substituindo, em nenhuma hipótese, a leitura e observância do edital. O edital constitui o instrumento normativo que rege integralmente o processo.)
+</div>
+
+<section>
+<h3>Dados do Estudante</h3>
+
+<label>Nome completo</label>
+<input type="text" id="nomeEstudante" oninput="this.value = this.value.toUpperCase()">
+
+
+<label>Idade</label>
+<input id="idadeEstudante" type="number" oninput="atualizaRendaEstudante()">
+
+<label>Nível em curso</label>
+<select id="nivel" onchange="atualizaBolsa()">
+  <option></option>
+  <option>Ensino Médio</option>
+  <option>Subsequente</option>
+  <option>Graduação</option>
+</select>
+
+<label>Situação empregatícia</label>
+<select id="rendaEstudante"></select>
+
+<label>Moradia</label>
+<select id="moradia">
+  <option></option>
+  <option>Imóvel próprio</option>
+  <option>Imóvel alugado</option>
+  <option>Imóvel financiado</option>
+  <option>Imóvel cedido/Agregado</option>
+</select>
+
+<label>Reside em outro município?</label>
+<select id="outroMunicipio">
+  <option value=""></option>
+  <option>Sim</option>
+  <option>Não</option>
+</select>
+
+<label>Você possui diagnóstico de doença grave ou transtorno mental ou é Pessoa com Deficiência (PcD)?</label>
+<select id="pcd">
+  <option value=""></option>
+  <option>Sim</option>
+  <option>Não</option>
+</select>
+
+<label>Possui inscrição no CadÚnico do Governo Federal?</label>
+<select id="cadunico">
+  <option value=""></option>
+  <option>Sim</option>
+  <option>Não</option>
+</select>
+
+<label>Pertence a algum desses grupos?</label>
+<select id="grupo">
+  <option value=""></option>
+  <option>Estudante indígena</option>
+  <option>Estudante quilombola</option>
+  <option>Nenhum desses</option>
+</select>
+
+<label id="labelBolsa" style="display:none;"></label>
+<select id="bolsaIntegral" style="display:none;">
+  <option value=""></option>
+  <option>Sim</option>
+  <option>Não</option>
+</select>
+
+<label>Mora sozinho?</label>
+<select id="moraSo" onchange="toggleFamilia()">
+  <option></option>
+  <option>Sim</option>
+  <option>Não</option>
+</select>
+</section>
+
+<section id="familiaBox" style="display:none">
+<h3>ADICIONE QUEM MORA COM VOCÊ ATUALMENTE</h3>
+
+<label>Nome Completo</label>
+<input type="text" id="nomeFam" oninput="this.value = this.value.toUpperCase()">
+
+
+<label>Parentesco</label>
+<input type="text" id="parentesco" oninput="this.value = this.value.toUpperCase()" placeholder="Pai, Mãe, Irmão, Avó etc.">
+
+<label>Idade</label>
+<input id="idadeFam" type="number" oninput="atualizaRendaFam()">
+
+<label>Situação empregatícia</label>
+<select id="rendaFam"></select>
+
+<button onclick="addFamilia()">Adicionar familiar</button>
+<ul id="listaFam"></ul>
+</section>
+
+<div class="acoes">
+<button class="ver" onclick="gerar()">VER DOCUMENTOS</button>
+<button onclick="limpar()">LIMPAR TUDO</button>
+<button onclick="imprimirPagina()">IMPRIMIR RESULTADO</button>
+</div>
+
+<section id="resultado" style="display:none">
+<h3>Junte os documentos no formato PDF e anexe no SIGAA</h3>
+<ul id="saida"></ul>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
